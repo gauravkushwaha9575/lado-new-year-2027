@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,10 +12,16 @@
   <style>
     :root {
       --bg-deep: #120418;
+      --crimson-glow: #ff2e63;
+      --gold-glow: #ffd166;
       --glass-bg: rgba(34, 10, 44, 0.62);
       --glass-border: rgba(255, 209, 102, 0.25);
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: 'Inter', sans-serif;
       background:
@@ -27,7 +34,12 @@
       overflow-x: hidden;
       margin: 0;
     }
-    .font-serif-display { font-family: 'Playfair Display', Georgia, serif; }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Fullscreen canvas layers for sparkles, hearts, and fireworks bursts */
     #fxCanvas {
       position: fixed;
       inset: 0;
@@ -36,23 +48,42 @@
       pointer-events: none;
       z-index: 1;
     }
+
     .glass-card {
       background: var(--glass-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--glass-border);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
+
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-6px) rotate(1.5deg); }
     }
-    .gift-float { animation: floatSlow 3.2s ease-in-out infinite; }
-    @keyframes revealUp {
-      from { opacity: 0; transform: translateY(16px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+
+    .gift-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
     }
-    .reveal-anim { animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes revealUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .reveal-anim {
+      animation: revealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Scratch card styling */
     .scratch-wrapper {
       position: relative;
       width: 100%;
@@ -64,6 +95,7 @@
       touch-action: none;
       user-select: none;
     }
+
     #scratchCanvas {
       position: absolute;
       inset: 0;
@@ -72,7 +104,12 @@
       cursor: grab;
       z-index: 2;
     }
-    #scratchCanvas:active { cursor: grabbing; }
+
+    #scratchCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* Audio visualizer bars */
     .viz-bar {
       width: 5px;
       height: 10px;
@@ -83,31 +120,54 @@
   </style>
 </head>
 <body class="relative flex flex-col items-center justify-center px-4 py-8 sm:py-12">
+  <!-- Background sparkles, hearts, and fireworks canvas -->
   <canvas id="fxCanvas" aria-hidden="true"></canvas>
 
   <main class="relative z-10 w-full max-w-xl flex flex-col gap-5">
+    <!-- Top Header / Hero Card -->
     <section class="glass-card rounded-3xl p-6 sm:p-8 text-center">
       <div class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold tracking-wide text-amber-200 bg-amber-400/10 border border-amber-300/30 mb-4">
-        <span>✨</span><span>HAPPY NEW YEAR 2027</span><span>🥂</span>
+        <span>✨</span>
+        <span>HAPPY NEW YEAR 2027</span>
+        <span>🥂</span>
       </div>
+
       <h1 class="font-serif-display text-3xl sm:text-4xl font-bold leading-tight bg-gradient-to-r from-amber-200 via-rose-200 to-pink-400 bg-clip-text text-transparent">
         Naya Saal, Wahi Pyaar 💖
       </h1>
+
       <p class="mt-3 text-sm sm:text-base text-rose-100/90 leading-relaxed">
         Lado, 2027 shuru hone se pehle ek chhota sa surprise sirf tumhare liye. Gift box kholo, memory card scratch karo, aur gentle melody ke saath padho.
       </p>
+
+      <!-- Gift Box Trigger -->
       <div class="mt-6 flex flex-col items-center gap-3">
-        <button id="giftBtn" type="button" onclick="toggleLetterSurprise()" class="gift-float group relative inline-flex items-center justify-center gap-3 rounded-full px-7 py-4 text-base font-semibold text-white bg-gradient-to-r from-rose-600 via-pink-500 to-amber-500 shadow-lg shadow-rose-900/60 hover:brightness-110 active:scale-95 transition-all cursor-pointer">
+        <button
+          id="giftBtn"
+          type="button"
+          onclick="toggleLetterSurprise()"
+          class="gift-float group relative inline-flex items-center justify-center gap-3 rounded-full px-7 py-4 text-base font-semibold text-white bg-gradient-to-r from-rose-600 via-pink-500 to-amber-500 shadow-lg shadow-rose-900/60 hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+        >
           <span class="text-2xl transition-transform group-hover:scale-110">🎁</span>
           <span id="giftBtnText">Open New Year Gift Box</span>
         </button>
-        <button type="button" onclick="triggerCelebrationBurst()" class="text-xs sm:text-sm text-amber-200/90 hover:text-amber-100 underline decoration-amber-300/40 underline-offset-4 cursor-pointer py-1 px-3 rounded-full">
+
+        <button
+          type="button"
+          onclick="triggerCelebrationBurst()"
+          class="text-xs sm:text-sm text-amber-200/90 hover:text-amber-100 underline decoration-amber-300/40 underline-offset-4 cursor-pointer py-1 px-3 rounded-full"
+        >
           🎆 Fireworks &amp; Hearts Burst
         </button>
       </div>
     </section>
 
-    <section id="letterSection" class="hidden glass-card rounded-3xl p-6 sm:p-8 border border-rose-300/30" aria-live="polite">
+    <!-- Romantic Letter Section (Revealed by Gift Box) -->
+    <section
+      id="letterSection"
+      class="hidden glass-card rounded-3xl p-6 sm:p-8 border border-rose-300/30"
+      aria-live="polite"
+    >
       <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
         <div>
           <p class="text-xs uppercase tracking-widest text-amber-300/90 font-semibold">From Gaurav To Lado</p>
@@ -115,67 +175,107 @@
         </div>
         <span class="text-3xl">🌹</span>
       </div>
+
       <div class="mt-5 space-y-4 text-sm sm:text-base text-rose-50/95 leading-relaxed">
         <p class="font-medium text-amber-200">
           Mera sabse khoobsurat pyaar sirf tum ho, Lado—tumhare saath har din ek naya surprise lagta hai. 💖✨
         </p>
         <p>
-          Tum hamesha khush raho, jaan 🌸 Main hamesha tumhare saath hoon—bas mehsoos karna, main tumhare paas hi milunga 🤗💫 Tumhe khush karna aur tumhari muskaan dekhna meri saari thakan aur saari tension pal mein mita deti hai 🥰❤️
+          Chahe gussa ho, naraazgi ho ya chidchidi—tumhara har nakhra mera laad hai, aur meri har saans mein sirf tumhare liye pyaar hi rahega. Is naye saal mein bhi mera har jawab sirf pyaar hi rahega.
         </p>
         <p>
-          Ek achha life partner hone ke naate mera sabse pyaara farz yahi hai ki main tumhe hamesha apne seene se laga kar rakhunga. 🥺💞🌹
+          Tum hamesha khush raho, jaan. Main hamesha tumhare saath hoon—bas mehsoos karna, main tumhare paas hi milunga. Tumhe khush karna aur tumhari muskaan dekhna meri saari thakan aur saari tension mita deti hai.
+        </p>
+        <p>
+          Ek achha life partner hone ke naate mera sabse pyaara farz yahi hai ki main tumhe hamesha apne seene se laga kar rakhunga. 🤗💞
         </p>
       </div>
+
       <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
         <span class="text-xs text-rose-200/75">2027 • Always Yours</span>
         <span class="font-serif-display italic text-lg text-amber-200">— Gaurav ❤️</span>
       </div>
     </section>
 
+    <!-- Scratch-to-Reveal Memory / Love Card -->
     <section class="glass-card rounded-3xl p-5 sm:p-6">
       <div class="flex items-center justify-between gap-2 mb-3">
         <div>
           <h2 class="font-serif-display text-xl text-amber-200">Scratch To Reveal Memory ✨</h2>
           <p class="text-xs text-rose-100/75">Finger ya mouse se silver layer ko rub karo</p>
         </div>
-        <button type="button" onclick="resetScratchCard()" class="text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-rose-100 border border-white/15 transition cursor-pointer">
+        <button
+          type="button"
+          onclick="resetScratchCard()"
+          class="text-xs px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-rose-100 border border-white/15 transition cursor-pointer"
+        >
           Reset
         </button>
       </div>
+
       <div class="scratch-wrapper" id="scratchWrapper">
+        <!-- Underlying romantic memory -->
         <div class="relative z-0 h-full w-full p-5 flex flex-col items-center justify-center text-center">
           <span class="text-2xl mb-1">🥂💞</span>
-          <p class="font-serif-display text-lg sm:text-xl text-amber-200 font-semibold">Our 2027 Promise</p>
+          <p class="font-serif-display text-lg sm:text-xl text-amber-200 font-semibold">
+            Our 2027 Promise
+          </p>
           <p class="text-xs sm:text-sm text-rose-100/95 mt-1 max-w-md">
-            “Tumhari muskaan meri saari thakan mita deti hai. Long walks, warm hugs, aur endless laughter.”
+            “Har gussa, har nakhra tumhara—aur har baar mera jawab sirf pyaar. Long walks, warm hugs, aur endless laughter.”
           </p>
         </div>
+
+        <!-- Scratchable foil canvas -->
         <canvas id="scratchCanvas"></canvas>
       </div>
+
       <div class="mt-3 flex items-center justify-between text-xs text-rose-200/80">
         <span id="scratchStatus">0% revealed</span>
-        <button type="button" onclick="revealScratchInstant()" class="text-amber-300 hover:text-amber-200 font-medium cursor-pointer">
+        <button
+          type="button"
+          onclick="revealScratchInstant()"
+          class="text-amber-300 hover:text-amber-200 font-medium cursor-pointer"
+        >
           Reveal Now
         </button>
       </div>
     </section>
 
+    <!-- Offline Web Audio API Sweet Chime / Voice-Note Visualizer -->
     <section class="glass-card rounded-3xl p-5 sm:p-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="flex items-center gap-3.5">
-          <button id="audioToggleBtn" type="button" onclick="toggleMelody()" aria-pressed="false" class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl bg-gradient-to-br from-rose-500 to-amber-500 text-white shadow-md hover:brightness-110 active:scale-95 transition cursor-pointer shrink-0">
+          <button
+            id="audioToggleBtn"
+            type="button"
+            onclick="toggleMelody()"
+            aria-pressed="false"
+            class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl bg-gradient-to-br from-rose-500 to-amber-500 text-white shadow-md hover:brightness-110 active:scale-95 transition cursor-pointer shrink-0"
+          >
             ▶️
           </button>
           <div>
             <h2 class="font-semibold text-base text-rose-50">Sweet Note Chime (Offline Synth)</h2>
-            <p id="audioStatusText" class="text-xs text-rose-200/80">Tap play for a gentle music-box melody &amp; visualizer</p>
+            <p id="audioStatusText" class="text-xs text-rose-200/80">
+              Tap play for a gentle music-box melody &amp; visualizer
+            </p>
           </div>
         </div>
+
+        <!-- Animated visualizer bars -->
         <div id="visualizer" class="flex items-end justify-center gap-1.5 h-9 px-2" aria-hidden="true">
-          <span class="viz-bar"></span><span class="viz-bar"></span><span class="viz-bar"></span><span class="viz-bar"></span>
-          <span class="viz-bar"></span><span class="viz-bar"></span><span class="viz-bar"></span><span class="viz-bar"></span>
+          <span class="viz-bar"></span>
+          <span class="viz-bar"></span>
+          <span class="viz-bar"></span>
+          <span class="viz-bar"></span>
+          <span class="viz-bar"></span>
+          <span class="viz-bar"></span>
+          <span class="viz-bar"></span>
+          <span class="viz-bar"></span>
         </div>
       </div>
+
+      <!-- Optional editable personal note preview -->
       <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-xs text-rose-200/80">
         <span>Voice note cue: “Happy New Year Lado, main hamesha tumhare saath hoon.”</span>
         <span id="toastMsg" class="text-amber-300 font-medium opacity-0 transition-opacity"></span>
@@ -184,11 +284,17 @@
   </main>
 
   <script>
+    // =========================================================
+    // 1. FALLING SPARKLES, HEARTS & FIREWORKS BURSTS (CANVAS)
+    // =========================================================
     const fxCanvas = document.getElementById('fxCanvas');
     const fxCtx = fxCanvas.getContext('2d');
-    let fxWidth = 0, fxHeight = 0;
+    let fxWidth = 0;
+    let fxHeight = 0;
+
     const glyphs = ['✨', '💖', '🌹', '🥂', '💕', '⭐'];
-    const ambientParticles = [], burstParticles = [];
+    const ambientParticles = [];
+    const burstParticles = [];
 
     function resizeFxCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -220,4 +326,333 @@
     function spawnFireworkBurst(originX, originY, count = 34) {
       const colors = ['#ff2e63', '#ffd166', '#ff8fab', '#f72585', '#fff3b0', '#c77dff'];
       for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = 1.6 + Math.random() * 5.2;
+        burstParticles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          gravity: 0.085,
+          alpha: 1,
+          decay: 0.014 + Math.random() * 0.014,
+          radius: 2.2 + Math.random() * 3.4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          isHeart: i % 5 === 0
+        });
+      }
+    }
+
+    function drawHeart(ctx, x, y, size, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, alpha);
+      ctx.fillStyle = color;
+      ctx.translate(x, y);
+      ctx.scale(size / 10, size / 10);
+      ctx.beginPath();
+      ctx.moveTo(0, 3);
+      ctx.bezierCurveTo(-5, -2, -10, 3, 0, 10);
+      ctx.bezierCurveTo(10, 3, 5, -2, 0, 3);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateFx() {
+      fxCtx.clearRect(0, 0, fxWidth, fxHeight);
+
+      // Ambient falling sparkles & hearts
+      for (const p of ambientParticles) {
+        p.y += p.speedY;
+        p.x += p.driftX + Math.sin(p.y * 0.01) * 0.25;
+        p.rotation += p.rotSpeed;
+
+        if (p.y > fxHeight + 30) {
+          p.y = -24;
+          p.x = Math.random() * fxWidth;
+        }
+
+        fxCtx.save();
+        fxCtx.globalAlpha = p.alpha;
+        fxCtx.font = `${p.size}px "Segoe UI Emoji", sans-serif`;
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(p.rotation);
+        fxCtx.textAlign = 'center';
+        fxCtx.textBaseline = 'middle';
+        fxCtx.fillText(p.glyph, 0, 0);
+        fxCtx.restore();
+      }
+
+      // Fireworks & hearts burst
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const b = burstParticles[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vy += b.gravity;
+        b.vx *= 0.985;
+        b.alpha -= b.decay;
+
+        if (b.alpha <= 0) {
+          burstParticles.splice(i, 1);
+          continue;
+        }
+
+        if (b.isHeart) {
+          drawHeart(fxCtx, b.x, b.y, b.radius * 2.4, b.color, b.alpha);
+        } else {
+          fxCtx.save();
+          fxCtx.globalAlpha = b.alpha;
+          fxCtx.fillStyle = b.color;
+          fxCtx.shadowColor = b.color;
+          fxCtx.shadowBlur = 10;
+          fxCtx.beginPath();
+          fxCtx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+        }
+      }
+
+      requestAnimationFrame(animateFx);
+    }
+
+    function triggerCelebrationBurst() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      spawnFireworkBurst(w * 0.25, h * 0.32, 30);
+      spawnFireworkBurst(w * 0.75, h * 0.28, 30);
+      spawnFireworkBurst(w * 0.5, h * 0.42, 42);
+      showToast('Happy 2027, Lado! ✨');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = msg;
+      el.style.opacity = '1';
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        el.style.opacity = '0';
+      }, 2400);
+    }
+
+    // =========================================================
+    // 2. GIFT BOX LETTER TOGGLE
+    // =========================================================
+    let letterOpen = false;
+    function toggleLetterSurprise() {
+      const section = document.getElementById('letterSection');
+      const btnText = document.getElementById('giftBtnText');
+      letterOpen = !letterOpen;
+
+      if (letterOpen) {
+        section.classList.remove('hidden');
+        section.classList.remove('reveal-anim');
+        void section.offsetWidth;
+        section.classList.add('reveal-anim');
+        btnText.textContent = 'Hide Letter • Love You Lado 💖';
+        triggerCelebrationBurst();
+        section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        section.classList.add('hidden');
+        btnText.textContent = 'Open New Year Gift Box';
+      }
+    }
+
+    // =========================================================
+    // 3. SCRATCH-TO-REVEAL MEMORY CARD
+    // =========================================================
+    const scratchCanvas = document.getElementById('scratchCanvas');
+    const scratchCtx = scratchCanvas.getContext('2d');
+    const scratchWrapper = document.getElementById('scratchWrapper');
+    const scratchStatus = document.getElementById('scratchStatus');
+    let isScratching = false;
+    let scratchRevealed = false;
+
+    function setupScratchCanvas() {
+      const rect = scratchWrapper.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      scratchCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      scratchCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      scratchCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      scratchRevealed = false;
+      scratchStatus.textContent = '0% revealed';
+      scratchCanvas.style.opacity = '1';
+      scratchCanvas.style.transition = 'opacity 0.5s ease';
+
+      // Draw metallic rose-gold foil layer
+      const grad = scratchCtx.createLinearGradient(0, 0, rect.width, rect.height);
+      grad.addColorStop(0, '#d8b4fe');
+      grad.addColorStop(0.5, '#f9a8d4');
+      grad.addColorStop(1, '#fcd34d');
+      scratchCtx.globalCompositeOperation = 'source-over';
+      scratchCtx.fillStyle = grad;
+      scratchCtx.fillRect(0, 0, rect.width, rect.height);
+
+      // Subtle foil pattern & label
+      scratchCtx.fillStyle = 'rgba(36, 7, 43, 0.72)';
+      scratchCtx.font = '600 16px Inter, sans-serif';
+      scratchCtx.textAlign = 'center';
+      scratchCtx.textBaseline = 'middle';
+      scratchCtx.fillText('✨ Scratch Here For Our 2027 Memory ✨', rect.width / 2, rect.height / 2 - 10);
+      scratchCtx.font = '500 12px Inter, sans-serif';
+      scratchCtx.fillText('Drag your finger or mouse to unlock', rect.width / 2, rect.height / 2 + 14);
+    }
+
+    function getScratchCoords(e) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function scratchAt(e) {
+      if (!isScratching || scratchRevealed) return;
+      const { x, y } = getScratchCoords(e);
+      scratchCtx.globalCompositeOperation = 'destination-out';
+      scratchCtx.beginPath();
+      scratchCtx.arc(x, y, 24, 0, Math.PI * 2);
+      scratchCtx.fill();
+      updateScratchProgress();
+    }
+
+    function updateScratchProgress() {
+      const imgData = scratchCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+      let transparent = 0;
+      const step = 16;
+      let total = 0;
+      for (let i = 3; i < imgData.length; i += 4 * step) {
+        total++;
+        if (imgData[i] < 128) transparent++;
+      }
+      const pct = Math.min(100, Math.round((transparent / Math.max(1, total)) * 100));
+      scratchStatus.textContent = `${pct}% revealed`;
+
+      if (pct >= 52 && !scratchRevealed) {
+        revealScratchInstant();
+      }
+    }
+
+    function revealScratchInstant() {
+      scratchRevealed = true;
+      scratchCanvas.style.opacity = '0';
+      scratchStatus.textContent = '100% revealed 💖';
+      const rect = scratchWrapper.getBoundingClientRect();
+      spawnFireworkBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
+    }
+
+    function resetScratchCard() {
+      setupScratchCanvas();
+    }
+
+    scratchCanvas.addEventListener('mousedown', (e) => { isScratching = true; scratchAt(e); });
+    window.addEventListener('mouseup', () => { isScratching = false; });
+    scratchCanvas.addEventListener('mousemove', scratchAt);
+    scratchCanvas.addEventListener('touchstart', (e) => { e.preventDefault(); isScratching = true; scratchAt(e); }, { passive: false });
+    window.addEventListener('touchend', () => { isScratching = false; });
+    scratchCanvas.addEventListener('touchmove', (e) => { e.preventDefault(); scratchAt(e); }, { passive: false });
+
+    // =========================================================
+    // 4. WEB AUDIO API GENTLE CHIME MELODY & VISUALIZER
+    // =========================================================
+    let audioCtx = null;
+    let melodyTimer = null;
+    let vizTimer = null;
+    let isPlayingMelody = false;
+
+    // Gentle pentatonic music-box notes (Hz)
+    const notes = [523.25, 659.25, 783.99, 987.77, 880.0, 783.99, 659.25, 587.33];
+    let noteIndex = 0;
+
+    function playChimeNote(freq) {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.09, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + 1.2);
+      } catch (_err) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function animateVisualizerBars() {
+      const bars = document.querySelectorAll('#visualizer .viz-bar');
+      bars.forEach((bar) => {
+        if (!isPlayingMelody) {
+          bar.style.height = '10px';
+          return;
+        }
+        const h = 8 + Math.floor(Math.random() * 26);
+        bar.style.height = `${h}px`;
+      });
+    }
+
+    function toggleMelody() {
+      const btn = document.getElementById('audioToggleBtn');
+      const status = document.getElementById('audioStatusText');
+      isPlayingMelody = !isPlayingMelody;
+
+      btn.setAttribute('aria-pressed', String(isPlayingMelody));
+
+      if (isPlayingMelody) {
+        btn.textContent = '⏸️';
+        status.textContent = 'Playing gentle 2027 music-box chime...';
+        playChimeNote(notes[noteIndex % notes.length]);
+        noteIndex++;
+        melodyTimer = setInterval(() => {
+          playChimeNote(notes[noteIndex % notes.length]);
+          noteIndex++;
+        }, 680);
+        vizTimer = setInterval(animateVisualizerBars, 150);
+      } else {
+        btn.textContent = '▶️';
+        status.textContent = 'Tap play for a gentle music-box melody & visualizer';
+        clearInterval(melodyTimer);
+        clearInterval(vizTimer);
+        animateVisualizerBars();
+      }
+    }
+
+    // =========================================================
+    // INITIALIZATION
+    // =========================================================
+    window.addEventListener('resize', () => {
+      resizeFxCanvas();
+      initAmbientParticles();
+      setupScratchCanvas();
+    });
+
+    window.addEventListener('load', () => {
+      resizeFxCanvas();
+      initAmbientParticles();
+      setupScratchCanvas();
+      animateFx();
+      setTimeout(() => {
+        spawnFireworkBurst(window.innerWidth * 0.5, window.innerHeight * 0.25, 24);
+      }, 450);
+    });
+  </script>
+</body>
+</html>
+```
